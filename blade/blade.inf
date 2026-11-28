@@ -1,0 +1,50 @@
+;
+; blade-driver.inf
+;
+
+[Version]
+Signature   = "$WINDOWS NT$"
+Class       = System
+ClassGuid   = {4d36e97d-e325-11ce-bfc1-08002be10318}
+Provider    = %ManufacturerName%
+CatalogFile = blade-driver.cat
+DriverVer   = 10/23/2026,1.0.0.0
+PnpLockdown = 1
+
+[DestinationDirs]
+DefaultDestDir = 13
+
+[SourceDisksNames]
+1 = %DiskName%,,,""
+
+[SourceDisksFiles]
+blade-driver.sys = 1,,
+
+[Manufacturer]
+%ManufacturerName% = Standard,NT$ARCH$.10.0...16299
+
+[Standard.NT$ARCH$.10.0...16299]
+%BladeDriver.DeviceDesc% = BladeDriver_Device, Root\BladeDriver
+
+[BladeDriver_Device.NT]
+CopyFiles = File_Copy
+
+[File_Copy]
+blade-driver.sys
+
+[BladeDriver_Device.NT.Services]
+AddService = BladeDriver,%SPSVCINST_ASSOCSERVICE%, BladeDriver_Service_Inst
+
+[BladeDriver_Service_Inst]
+DisplayName    = %BladeDriver.SVCDESC%
+ServiceType    = 1
+StartType      = 3
+ErrorControl   = 1
+ServiceBinary  = %13%\blade-driver.sys
+
+[Strings]
+SPSVCINST_ASSOCSERVICE = 0x00000002
+ManufacturerName       = "Blade"
+DiskName               = "Blade Driver Installation Disk"
+BladeDriver.DeviceDesc = "Blade Driver"
+BladeDriver.SVCDESC    = "Blade Driver Service"
