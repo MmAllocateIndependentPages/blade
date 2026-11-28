@@ -2,6 +2,8 @@
 
 Windows kernel driver that scrubs NTFS USN journal entries and raw MFT reads before they get back to user mode. Also has a small process protection primitive on the side.
 
+> Heads up: this is not the finished version. It is an older snapshot I had sitting around and figured I would just push it up. There are known flaws, some rough edges in the hook install path, and the manual-map comms path has not been hammered on in a while. Treat it as a reference, not something to run on anything you care about.
+
 My other stuff lives at [github.com/MmAllocateIndependentPages](https://github.com/MmAllocateIndependentPages). This pairs really well with [24H2-PG-Bypass](https://github.com/MmAllocateIndependentPages/24H2-PG-Bypass), see the pairing section below.
 
 ## What it actually does
